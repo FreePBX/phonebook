@@ -2,9 +2,13 @@
 namespace FreePBX\modules;
 use BMO;
 class Phonebook implements BMO {
+	protected $FreePBX;
+	protected $astman;
+	protected $db;
+
 	public function __construct($freepbx = null) {
 		if ($freepbx == null) {
-			throw new Exception("Not given a FreePBX Object");
+			throw new \Exception("Not given a FreePBX Object");
 		}
 		$this->FreePBX = $freepbx;
 		$this->astman = $this->FreePBX->astman;
